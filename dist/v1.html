@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#16180f" />
+  <meta name="description" content="Купа Алтиус 2026 — боулдър U9–U15. Гледайте на живо двете канали и следете програмата. / Watch both streams live and follow the schedule." />
+  <title>Купа Алтиус 2026 — на живо</title>
+  <style>
+    :root {
+      --bg: #16180f;
+      --panel: #1e2115;
+      --line: #333823;
+      --text: #eef0e2;
+      --muted: #9aa18a;
+      --green: #a2c73f;
+      --green-dark: #6f8f2a;
+      --gold: #e6c25e;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(.75rem, 2vw, 1.5rem);
+    }
+
+    /* ---------- header ---------- */
+    header .kicker {
+      margin: 0 0 .25rem;
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 1rem + 2.5vw, 2.2rem);
+      line-height: 1.15;
+    }
+    header h1 span {
+      display: block;
+      font-size: .55em;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: .2em;
+    }
+    #nowline {
+      margin: .5rem 0 0;
+      font-size: .95rem;
+      color: var(--muted);
+      min-height: 1.4em;
+    }
+    #nowline b { color: var(--text); }
+
+    /* ---------- screens ---------- */
+    .screens {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(.75rem, 2vw, 1.25rem);
+      margin-top: clamp(.75rem, 2vw, 1.25rem);
+    }
+    @media (max-width: 860px) {
+      .screens { grid-template-columns: 1fr; }
+    }
+
+    .screen {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .screen h2 {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0;
+      padding: .6rem .9rem;
+      font-size: .95rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+    }
+    .screen h2 .label {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: .85rem;
+    }
+    .dot {
+      width: .6rem;
+      height: .6rem;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+    .screen[data-state="online"] .dot {
+      background: var(--green);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 12%, transparent); }
+    }
+
+    .frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ---------- program ---------- */
+    .program {
+      margin-top: clamp(1.25rem, 3vw, 2rem);
+    }
+    .program > h2 {
+      margin: 0 0 .25rem;
+      font-size: 1.15rem;
+    }
+    .program .date {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .timeline {
+      list-style: none;
+      margin: .75rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: .4rem;
+    }
+    .timeline li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: baseline;
+      gap: .9rem;
+      padding: .55rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    .timeline .t {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .timeline .what b { display: block; font-weight: 600; }
+    .timeline .what i {
+      display: block;
+      font-style: normal;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .timeline .flag {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--green);
+      border-radius: 99px;
+      padding: .15rem .6rem;
+      white-space: nowrap;
+    }
+    .timeline li.is-next .flag {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .timeline li.is-now {
+      border-color: var(--green);
+      background: color-mix(in srgb, var(--green) 12%, var(--panel));
+    }
+    @media (max-width: 560px) {
+      .timeline li { grid-template-columns: 1fr; gap: .2rem; }
+      .timeline .flag { justify-self: start; }
+    }
+
+    .note {
+      margin-top: 1rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    noscript p {
+      padding: 1rem;
+      background: var(--panel);
+      border-radius: var(--radius);
+    }
+    noscript a { color: var(--green); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">На живо · Бонс Европа, София</p>
+      <h1>Купа Алтиус 2026 <span>боулдър · U9–U15</span></h1>
+      <p id="nowline"></p>
+    </header>
+
+    <main class="screens" id="screens"></main>
+
+    <noscript>
+      <p>Включете JavaScript за вградените плейъри или гледайте директно в Twitch:
+        <a href="https://twitch.tv/rstar3_rstar3">rstar3_rstar3</a> ·
+        <a href="https://twitch.tv/altiusclimb">altiusclimb</a>
+      </p>
+    </noscript>
+
+    <section class="program" aria-labelledby="program-h">
+      <h2 id="program-h">Програма <span class="date">· събота, 12 декември 2026</span></h2>
+      <ol class="timeline" id="timeline"></ol>
+      <p class="note">
+        * Организаторите си запазват правото да променят програмата, ако записалите се деца
+        са прекалено много в дадена група.<br />
+        * The organizers reserve the right to change the schedule if the number of registered
+        children in a group is too large.
+      </p>
+    </section>
+  </div>
+
+  <script type="module">
+    /* ---------------- config ---------------- */
+    const CHANNELS = [
+      { name: "rstar3_rstar3", label: "Екран 1" },
+      { name: "altiusclimb", label: "Екран 2" },
+    ];
+    const EVENT_DAY = new Date(2026, 11, 12); // 12 December 2026
+
+    const PROGRAM = [
+      { start: "08:50", end: "09:00", bg: "Техническа конференция", en: "Technical meeting" },
+      { start: "09:00", end: "10:30", bg: "Момичета U9 · Момчета U9", en: "Girls U9 · Boys U9" },
+      { start: "11:00", end: "12:30", bg: "Момчета U11", en: "Boys U11" },
+      { start: "13:00", end: "14:30", bg: "Момичета U11 · Награждаване", en: "Girls U11 · Awards ceremony" },
+      { start: "15:10", end: "16:40", bg: "Момичета U13", en: "Girls U13" },
+      { start: "17:00", end: "18:30", bg: "Момчета U13 · Награждаване", en: "Boys U13 · Awards ceremony" },
+      { start: "19:00", end: "20:30", bg: "Момичета и момчета U15 · Награждаване", en: "Girls & Boys U15 · Awards ceremony" },
+    ];
+
+    /* ---------------- players (plain iframes, no SDK) ----------------
+       Modern Twitch embed: iframe + required `parent` = our hostname.
+       Muted autoplay satisfies browser autoplay policies. */
+    const parent = window.location.hostname;
+    const screens = document.getElementById("screens");
+
+    for (const { name, label } of CHANNELS) {
+      const fig = document.createElement("section");
+      fig.className = "screen";
+      fig.dataset.state = "idle";
+      fig.innerHTML = `
+        <h2><span class="dot"></span> ${label} <span class="label">· ${name}</span></h2>
+        <div class="frame">
+          <iframe
+            src="https://player.twitch.tv/?channel=${encodeURIComponent(name)}&parent=${encodeURIComponent(parent)}&autoplay=true&muted=true"
+            allowfullscreen
+            title="На живо: ${name}"
+            width="640" height="360"></iframe>
+        </div>`;
+      screens.appendChild(fig);
+    }
+
+    /* ---------------- program timeline ---------------- */
+    const toMin = (hhmm) => {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    };
+
+    const now = new Date();
+    const isEventDay = now.toDateString() === EVENT_DAY.toDateString();
+    const cur = now.getHours() * 60 + now.getMinutes();
+
+    const ol = document.getElementById("timeline");
+    let nowIdx = -1, nextIdx = -1;
+
+    if (isEventDay) {
+      nowIdx = PROGRAM.findIndex((p) => cur >= toMin(p.start) && cur < toMin(p.end));
+      nextIdx = PROGRAM.findIndex((p) => cur < toMin(p.start));
+    }
+
+    PROGRAM.forEach((p, i) => {
+      const li = document.createElement("li");
+      const range = p.end ? `${p.start} – ${p.end}` : p.start;
+      li.innerHTML = `
+        <span class="t">${range}</span>
+        <span class="what"><b>${p.bg}</b><i>${p.en}</i></span>
+        <span class="flag" hidden></span>`;
+      const flag = li.querySelector(".flag");
+      if (i === nowIdx) { li.classList.add("is-now"); flag.textContent = "сега"; }
+      else if (i === nextIdx) { li.classList.add("is-next"); flag.textContent = "следващо"; }
+      else flag.remove();
+      ol.appendChild(li);
+    });
+
+    /* ---------------- "now" line under the title ---------------- */
+    const nowline = document.getElementById("nowline");
+    if (nowIdx >= 0) {
+      const p = PROGRAM[nowIdx];
+      nowline.innerHTML = `Сега: <b>${p.bg}</b> (до ${p.end})`;
+    } else if (isEventDay && nextIdx >= 0) {
+      const p = PROGRAM[nextIdx];
+      nowline.innerHTML = `Следващо: <b>${p.bg}</b> в ${p.start} ч.`;
+    } else {
+      nowline.textContent = "Програмата е за събота, 12 декември 2026 г.";
+    }
+  </script>
+</body>
+</html>

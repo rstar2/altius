@@ -1,0 +1,4 @@
+.claude/settings.local.json
+.playwright-mcp/
+.remember/**/logs/
+.remember/**/tmp/

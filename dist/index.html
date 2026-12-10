@@ -1,101 +1,444 @@
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Купа Алтиус</title>
-    <script src="https://player.twitch.tv/js/embed/v1.js"></script>
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f2f0e6" />
+  <meta name="description" content="Купа Алтиус 2026 — боулдър U9–U15, Бонс Европа, София. На живо от два канала + програма. / Live from two channels + program." />
+  <title>Купа Алтиус 2026 — на живо</title>
+  <style>
+    :root {
+      --bg: #f2f0e6;
+      --panel: #ffffff;
+      --ink: #211e1e;
+      --muted: #6d6a5e;
+      --line: #dcd9c8;
+      --green: #6f8f2a;
+      --green-bright: #8fb832;
+      --green-dark: #4f6a1c;
+      --gold: #b98f2f;
+      --radius: 14px;
+    }
 
-    <style>
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-      }
-      * {
-        box-sizing: border-box;
-      }
+    * { box-sizing: border-box; }
 
-      .main {
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        flex-direction: column;
-        background-color: #211e1e;
-        color: 609311;
-        padding: 10px;
-      }
-      .title {
-        flex-shrink: 0;
-        align-self: center;
-        font-size: 24px;
-      }
-      .container {
-        padding: 10px;
-        flex-grow: 1;
-        overflow: auto;
-      }
-      .player {
-        aspect-ratio: 16/9;
-        max-width: 900px;
-        margin: auto;
-      }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
 
-      @media (max-width: 600px) or (max-height: 600px) {
-        .title {
-          font-size: 14px;
-        }
-      }
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: clamp(.75rem, 2vw, 1.5rem);
+    }
 
-      /* @media (orientation: portrait) {
-        .player {
-          aspect-ratio: 9/16;
-        }
-      } */
-    </style>
-  </head>
-  <body>
-    <div class="main">
-      <h1 class="title">
-        Купа Алтиус 2024 - Състезание 1-4 група деца по БОУЛДЪР
-      </h1>
+    /* ---------- hero poster ---------- */
+    .hero {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 10px 30px rgb(33 30 30 / .08);
+    }
+    .hero .art {
+      display: block;
+      width: 100%;
+      max-height: 46dvh;
+      object-fit: cover;
+      object-position: top;
+    }
+    .hero .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .6rem .9rem;
+    }
+    .hero .actions p { margin: 0; font-size: .85rem; color: var(--muted); }
 
-      <div
-        id="container"
-        class="container"
-        style="display: flex; flex-direction: column; gap: 10px"
-      ></div>
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: .9rem;
+      color: #fff;
+      background: var(--green);
+      border: 0;
+      border-radius: 99px;
+      padding: .5rem 1.1rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+    .btn.ghost {
+      color: var(--green-dark);
+      background: transparent;
+      border: 1px solid var(--green);
+    }
+
+    /* ---------- live section ---------- */
+    h2.sec {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin: clamp(1.25rem, 3vw, 2rem) 0 .75rem;
+      font-size: 1.2rem;
+    }
+    h2.sec::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .live-dot {
+      width: .65rem;
+      height: .65rem;
+      border-radius: 50%;
+      background: #d43a3a;
+      animation: blink 1.6s ease-in-out infinite;
+    }
+    @keyframes blink { 50% { opacity: .35; } }
+
+    .screens {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(.75rem, 2vw, 1.25rem);
+    }
+    @media (max-width: 820px) {
+      .screens { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgb(33 30 30 / .06);
+    }
+    .card .head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .6rem .9rem;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+    }
+    .card .head small {
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #2a2f1c, #171a10);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #eef0e2;
+    }
+    .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .stage .play {
+      display: grid;
+      gap: .5rem;
+      justify-items: center;
+      padding: 1rem;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      width: 100%;
+      height: 100%;
+    }
+    .stage .play:hover .tri { transform: scale(1.08); }
+    .stage .tri {
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: 50%;
+      background: var(--green-bright);
+      display: grid;
+      place-items: center;
+      transition: transform .15s;
+      box-shadow: 0 6px 20px rgb(0 0 0 / .35);
+    }
+    .stage .tri::after {
+      content: "";
+      margin-left: .18rem;
+      border-left: 1.1rem solid #171a10;
+      border-top: .68rem solid transparent;
+      border-bottom: .68rem solid transparent;
+    }
+    .stage .play b { font-size: 1rem; }
+    .stage .play small { color: #b9bfa4; font-size: .8rem; }
+
+    /* ---------- program timeline ---------- */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: .32rem;
+      top: .5rem;
+      bottom: .5rem;
+      width: 2px;
+      background: var(--line);
+    }
+    .timeline li {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .4rem 1rem;
+      padding: .5rem 0 .5rem 1.5rem;
+    }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.05rem;
+      width: .66rem;
+      height: .66rem;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--green);
+    }
+    .timeline .t {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--green-dark);
+      white-space: nowrap;
+    }
+    .timeline .what b { display: block; font-weight: 600; }
+    .timeline .what i {
+      font-style: normal;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .timeline li.is-now::before {
+      background: var(--green-bright);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--green-bright) 25%, transparent);
+    }
+    .timeline li.is-now .what b { color: var(--green-dark); }
+    .timeline .flag {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--green-bright);
+      border-radius: 99px;
+      padding: .15rem .55rem;
+      align-self: center;
+    }
+
+    /* ---------- sponsors ---------- */
+    .sponsors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      justify-content: center;
+    }
+    .sponsors span {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: .35rem .9rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    details.note {
+      margin-top: 1.25rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    details.note summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+
+    /* ---------- poster lightbox ---------- */
+    dialog {
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      padding: 0;
+      max-width: min(94vw, 720px);
+    }
+    dialog::backdrop {
+      background: rgb(20 20 12 / .7);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog img {
+      display: block;
+      max-width: 100%;
+      max-height: 86dvh;
+      border-radius: var(--radius);
+      background: var(--panel);
+    }
+    dialog .close {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgb(0 0 0 / .55);
+      border: 0;
+      border-radius: 99px;
+      padding: .45rem .9rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <figure class="hero" style="margin: 0;">
+      <img class="art" src="images/promo.jpg" alt="Плакат: Купа Алтиус 2026, боулдър U9–U15, Бонс Европа, София, 12 декември 2026" />
+      <div class="actions">
+        <p>Бонс Европа спортен комплекс · София</p>
+        <button type="button" class="btn ghost" command="show-modal" commandfor="poster-dlg">Виж целия плакат</button>
+      </div>
+    </figure>
+
+    <h2 class="sec"><span class="live-dot" aria-hidden="true"></span> На живо / Live</h2>
+
+    <main class="screens" id="screens"></main>
+
+    <h2 class="sec">Програма / Program · <small style="font-weight:400;color:var(--gold)">събота, 12 декември 2026</small></h2>
+    <ol class="timeline" id="timeline"></ol>
+
+    <h2 class="sec">Спонсори / Sponsors</h2>
+    <div class="sponsors">
+      <span>Mr. Almond</span><span>Rawndy</span><span>Kaufland</span><span>trikit</span>
+      <span>Quin Bite</span><span>PiK 3000</span><span>Traventuria</span><span>Rock Point</span>
+      <span>Rafiki</span><span>Ultra Grip Essentials</span>
     </div>
 
-    <script type="text/javascript">
-      const channels = ["altiusclimbing", "altiusclimb"];
+    <details class="note">
+      <summary>* Промени в програмата</summary>
+      <p>
+        Организаторите си запазват правото да променят програмата, ако записалите се деца са
+        прекалено много в дадена група.<br />
+        The organizers reserve the right to change the schedule if the number of registered
+        children in a group is too large.
+      </p>
+    </details>
+  </div>
 
-      channels.forEach((channel) => {
-        const options = {
-          // width: 640,
-          // height: 320,
-          width: "100%",
-          height: "100%",
-          channel: channel,
-          parent: ["bons-altius.surge.sh"],
-        };
-        const livestreamId = `livestream-${channel}`;
+  <!-- poster lightbox (modal) -->
+  <dialog id="poster-dlg" closedby="any" aria-label="Целият плакат">
+    <img src="images/promo.jpg" alt="Целият плакат на Купа Алтиус 2026" />
+    <button type="button" class="close" command="close" commandfor="poster-dlg">Затвори ✕</button>
+  </dialog>
 
-        const containerEl = document.getElementById("container");
-        const playerEl = document.createElement("div");
-        playerEl.classList.add("player");
-        containerEl.appendChild(playerEl);
+  <script type="module">
+    /* ---------------- config ---------------- */
+    const CHANNELS = [
+      { name: "rstar3_rstar3", label: "Екран 1" },
+      { name: "altiusclimb", label: "Екран 2" },
+    ];
+    const EVENT_DAY = new Date(2026, 11, 12);
 
-        const livestreamEl = document.createElement("div");
-        livestreamEl.classList.add("livestream");
-        livestreamEl.id = livestreamId;
-        playerEl.appendChild(livestreamEl);
+    const PROGRAM = [
+      { start: "08:50", end: "09:00", bg: "Техническа конференция", en: "Technical meeting" },
+      { start: "09:00", end: "10:30", bg: "Момичета U9 · Момчета U9", en: "Girls U9 · Boys U9" },
+      { start: "11:00", end: "12:30", bg: "Момчета U11", en: "Boys U11" },
+      { start: "13:00", end: "14:30", bg: "Момичета U11 · Награждаване", en: "Girls U11 · Awards ceremony" },
+      { start: "15:10", end: "16:40", bg: "Момичета U13", en: "Girls U13" },
+      { start: "17:00", end: "18:30", bg: "Момчета U13 · Награждаване", en: "Boys U13 · Awards ceremony" },
+      { start: "19:00", end: "20:30", bg: "Момичета и момчета U15 · Награждаване", en: "Girls & Boys U15 · Awards ceremony" },
+    ];
 
-        const player = new Twitch.Player(livestreamId, options);
-        player.setVolume(0.5);
+    /* ---------------- click-to-play ----------------
+       Iframes (and their stream traffic) load only after the viewer
+       taps a channel — light page, and tap = user gesture, so the
+       stream may start unmuted where autoplay policies allow it. */
+    const parent = window.location.hostname;
+    const screens = document.getElementById("screens");
+
+    for (const { name, label } of CHANNELS) {
+      const card = document.createElement("section");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="head"><span>${label}</span><small>${name}</small></div>
+        <div class="stage">
+          <button type="button" class="play" aria-label="Пусни ${name}">
+            <span class="tri" aria-hidden="true"></span>
+            <b>Гледай / Watch</b>
+            <small>на живо от Twitch</small>
+          </button>
+        </div>`;
+      screens.appendChild(card);
+
+      const play = card.querySelector(".play");
+      const stage = card.querySelector(".stage");
+      play.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://player.twitch.tv/?channel=${encodeURIComponent(name)}&parent=${encodeURIComponent(parent)}&autoplay=true`;
+        iframe.allowFullscreen = true;
+        iframe.title = `На живо: ${name}`;
+        iframe.width = 640;
+        iframe.height = 360;
+        stage.replaceChildren(iframe);
       });
-    </script>
-  </body>
+    }
+
+    /* ---------------- program timeline ---------------- */
+    const toMin = (hhmm) => {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    };
+
+    const now = new Date();
+    const isEventDay = now.toDateString() === EVENT_DAY.toDateString();
+    const cur = now.getHours() * 60 + now.getMinutes();
+    const nowIdx = isEventDay
+      ? PROGRAM.findIndex((p) => cur >= toMin(p.start) && cur < toMin(p.end))
+      : -1;
+    const nextIdx = isEventDay && nowIdx < 0
+      ? PROGRAM.findIndex((p) => cur < toMin(p.start))
+      : -1;
+
+    const ol = document.getElementById("timeline");
+    for (const [i, p] of PROGRAM.entries()) {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span class="t">${p.end ? `${p.start} – ${p.end}` : p.start}</span>
+        <span class="what"><b>${p.bg}</b><i>${p.en}</i></span>`;
+      if (i === nowIdx || i === nextIdx) {
+        const flag = document.createElement("span");
+        flag.className = "flag";
+        flag.textContent = i === nowIdx ? "сега" : "следващо";
+        li.querySelector(".what").appendChild(flag);
+        li.classList.add("is-now");
+      }
+      ol.appendChild(li);
+    }
+
+    /* closedby="any" fallback (not yet in Safari): click outside closes */
+    const dlg = document.getElementById("poster-dlg");
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const outside = (e) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      dlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+      dlg.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) dlg.close(); });
+    }
+  </script>
+</body>
 </html>

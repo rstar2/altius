@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#131118" />
+  <meta name="description" content="Купа Алтиус 2026 — боулдър U9–U15. Два канала на живо, чат и програма. / Two live channels, chat and schedule." />
+  <title>Купа Алтиус 2026 — на живо</title>
+  <style>
+    :root {
+      --bg: #131118;
+      --panel: #1b1822;
+      --line: #2e2a3a;
+      --text: #f0eefa;
+      --muted: #9b95ad;
+      --twitch: #9147ff;
+      --live: #ff4d6d;
+      --green: #a2c73f;
+      --gold: #e6c25e;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(.75rem, 2vw, 1.5rem);
+    }
+
+    /* ---------- top bar ---------- */
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem;
+    }
+    .bar .id {
+      margin-right: auto;
+    }
+    .bar .kicker {
+      margin: 0;
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--twitch);
+    }
+    .bar h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 1rem + 1.8vw, 1.7rem);
+      line-height: 1.2;
+    }
+    .bar h1 span { color: var(--muted); font-weight: 500; }
+
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: .45rem 1rem;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .btn:hover { border-color: var(--twitch); background: #221e2e; }
+    .btn:focus-visible { outline: 2px solid var(--twitch); outline-offset: 2px; }
+
+    /* ---------- screens ---------- */
+    .screens {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(.75rem, 2vw, 1.25rem);
+      margin-top: clamp(.75rem, 2vw, 1.25rem);
+    }
+    @media (max-width: 860px) {
+      .screens { grid-template-columns: 1fr; }
+    }
+
+    .screen {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .screen .head {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .55rem .9rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .screen h2 {
+      margin: 0;
+      font-size: .95rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .badge {
+      margin-left: auto;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border-radius: 99px;
+      padding: .2rem .6rem;
+      background: var(--line);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .badge[data-state="online"] {
+      background: color-mix(in srgb, var(--live) 22%, var(--panel));
+      color: var(--live);
+    }
+    .badge[data-state="online"]::before {
+      content: "●";
+      margin-right: .35em;
+      animation: blink 1.6s ease-in-out infinite;
+    }
+    @keyframes blink { 50% { opacity: .35; } }
+
+    .frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .screen .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .45rem .6rem .45rem .9rem;
+      border-top: 1px solid var(--line);
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    /* ---------- program dialog (modal) ---------- */
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--text);
+      padding: 0;
+      max-width: min(92vw, 560px);
+    }
+    dialog::backdrop {
+      background: rgb(0 0 0 / .6);
+      backdrop-filter: blur(3px);
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .dlg-head h2 { margin: 0; font-size: 1.1rem; }
+    .dlg-head .sub {
+      display: block;
+      font-size: .8rem;
+      font-weight: 400;
+      color: var(--gold);
+    }
+    .x {
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      padding: .4rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .x:hover { color: var(--text); background: var(--line); }
+    .dlg-body {
+      padding: .9rem 1.25rem 1.25rem;
+      overflow: auto;
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .timeline li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      padding: .55rem 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .timeline li:last-child { border-bottom: 0; }
+    .timeline .t {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: var(--twitch);
+      white-space: nowrap;
+    }
+    .timeline .what b { display: block; font-weight: 600; }
+    .timeline .what i {
+      font-style: normal;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .timeline li.is-now b { color: var(--green); }
+    .timeline li.is-now .t::after {
+      content: " · сега";
+      font-size: .75em;
+      color: var(--green);
+    }
+
+    /* ---------- chat panel (non-modal popover) ---------- */
+    dialog#chat-dlg {
+      width: min(92vw, 360px);
+      height: min(70dvh, 560px);
+      position: fixed;
+      inset: auto 1rem 1rem auto;
+      margin: 0;
+    }
+    dialog#chat-dlg .dlg-head { padding: .6rem .9rem; }
+    dialog#chat-dlg .dlg-head h2 { font-size: .95rem; }
+    .chat-body {
+      flex: 1;
+      position: relative;
+      background: #0e0c13;
+    }
+    .chat-body iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .note {
+      margin-top: 1.25rem;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <div class="id">
+        <p class="kicker">На живо · Бонс Европа, София</p>
+        <h1>Купа Алтиус 2026 <span>· боулдър U9–U15 · 12.12.2026</span></h1>
+      </div>
+      <button type="button" class="btn" id="program-btn">📋 Програма</button>
+    </div>
+
+    <main class="screens" id="screens"></main>
+
+    <p class="note">
+      * Организаторите си запазват правото да променят програмата, ако записалите се деца са
+      прекалено много в дадена група. / The organizers reserve the right to change the schedule.
+    </p>
+  </div>
+
+  <!-- program: modal dialog -->
+  <dialog id="program-dlg" closedby="any" aria-labelledby="program-title">
+    <div class="dlg-head">
+      <h2 id="program-title">Програма <span class="sub">събота, 12 декември 2026</span></h2>
+      <button type="button" class="x" command="close" commandfor="program-dlg" aria-label="Затвори">✕</button>
+    </div>
+    <div class="dlg-body">
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </dialog>
+
+  <!-- chat: non-modal top-layer panel (page stays interactive) -->
+  <dialog id="chat-dlg" popover aria-labelledby="chat-title">
+    <div class="dlg-head">
+      <h2 id="chat-title">Чат</h2>
+      <button type="button" class="x" popovertarget="chat-dlg" popovertargetaction="hide" aria-label="Затвори чата">✕</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+  </dialog>
+
+  <script src="https://player.twitch.tv/js/embed/v1.js"></script>
+  <script type="module">
+    /* ---------------- config ---------------- */
+    const CHANNELS = [
+      { name: "rstar3_rstar3", label: "Екран 1" },
+      { name: "altiusclimb", label: "Екран 2" },
+    ];
+    const EVENT_DAY = new Date(2026, 11, 12);
+
+    const PROGRAM = [
+      { start: "08:50", end: "09:00", bg: "Техническа конференция", en: "Technical meeting" },
+      { start: "09:00", end: "10:30", bg: "Момичета U9 · Момчета U9", en: "Girls U9 · Boys U9" },
+      { start: "11:00", end: "12:30", bg: "Момчета U11", en: "Boys U11" },
+      { start: "13:00", end: "14:30", bg: "Момичета U11 · Награждаване", en: "Girls U11 · Awards ceremony" },
+      { start: "15:10", end: "16:40", bg: "Момичета U13", en: "Girls U13" },
+      { start: "17:00", end: "18:30", bg: "Момчета U13 · Награждаване", en: "Boys U13 · Awards ceremony" },
+      { start: "19:00", end: "20:30", bg: "Момичета и момчета U15 · Награждаване", en: "Girls & Boys U15 · Awards ceremony" },
+    ];
+
+    const parent = window.location.hostname;
+
+    /* ---------------- players: interactive SDK embed ----------------
+       The JS SDK is Twitch's interactive embed: same iframe under the hood,
+       but exposes events (ONLINE/OFFLINE) so the UI can show real status. */
+    const screens = document.getElementById("screens");
+
+    for (const { name, label } of CHANNELS) {
+      const card = document.createElement("section");
+      card.className = "screen";
+      card.innerHTML = `
+        <div class="head">
+          <h2>${label} · ${name}</h2>
+          <span class="badge" data-state="idle">…</span>
+        </div>
+        <div class="frame"><div class="player" id="pl-${name}"></div></div>
+        <div class="foot">
+          <span>звукът е спрян — пусни от плейъра</span>
+          <button type="button" class="btn chat-btn" data-channel="${name}">💬 Чат</button>
+        </div>`;
+      screens.appendChild(card);
+
+      const badge = card.querySelector(".badge");
+      const setState = (s, text) => { badge.dataset.state = s; badge.textContent = text; };
+
+      const player = new Twitch.Player(`pl-${name}`, {
+        width: "100%",
+        height: "100%",
+        channel: name,
+        parent,
+        autoplay: true,
+        muted: true,
+      });
+      player.addEventListener(Twitch.Player.ONLINE, () => setState("online", "на живо"));
+      player.addEventListener(Twitch.Player.OFFLINE, () => setState("offline", "офлайн"));
+    }
+
+    /* ---------------- chat panel ---------------- */
+    const chatDlg = document.getElementById("chat-dlg");
+    const chatTitle = document.getElementById("chat-title");
+    const chatBody = document.getElementById("chat-body");
+    const loadedChats = new Set();
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chat-btn");
+      if (!btn) return;
+      const ch = btn.dataset.channel;
+      chatTitle.textContent = `Чат · ${ch}`;
+      if (!loadedChats.has(ch)) {
+        const iframe = document.createElement("iframe");
+        iframe.title = `Чат: ${ch}`;
+        // Chat embed docs: twitch.tv/embed/<channel>/chat?parent=<domain>&darkpopout
+        iframe.src = `https://www.twitch.tv/embed/${encodeURIComponent(ch)}/chat?parent=${encodeURIComponent(parent)}&darkpopout`;
+        chatBody.replaceChildren(iframe);
+        loadedChats.add(ch);
+      }
+      chatDlg.showPopover();
+    });
+
+    /* ---------------- program dialog ---------------- */
+    const toMin = (hhmm) => {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    };
+
+    const now = new Date();
+    const isEventDay = now.toDateString() === EVENT_DAY.toDateString();
+    const cur = now.getHours() * 60 + now.getMinutes();
+    const nowIdx = isEventDay
+      ? PROGRAM.findIndex((p) => cur >= toMin(p.start) && cur < toMin(p.end))
+      : -1;
+
+    const ol = document.getElementById("timeline");
+    for (const [i, p] of PROGRAM.entries()) {
+      const li = document.createElement("li");
+      if (i === nowIdx) li.classList.add("is-now");
+      li.innerHTML = `
+        <span class="t">${p.end ? `${p.start} – ${p.end}` : p.start}</span>
+        <span class="what"><b>${p.bg}</b><i>${p.en}</i></span>`;
+      ol.appendChild(li);
+    }
+
+    const programBtn = document.getElementById("program-btn");
+    const programDlg = document.getElementById("program-dlg");
+    programBtn.addEventListener("click", () => programDlg.showModal());
+
+    /* closedby="any" fallback (not yet in Safari): click outside closes */
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const outside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      programDlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, programDlg); });
+      programDlg.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e, programDlg)) programDlg.close();
+      });
+    }
+  </script>
+</body>
+</html>
